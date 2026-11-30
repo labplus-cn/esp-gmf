@@ -1,0 +1,5 @@
+board: labplus_z20
+chip: esp32s3
+version: 1.0.0
+description: "labplus_z20"
+manufacturer: "ESPRESSIF"

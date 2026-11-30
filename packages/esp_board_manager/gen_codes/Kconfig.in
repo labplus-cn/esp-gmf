@@ -50,6 +50,11 @@ config BOARD_ESP_BOX_LITE
     help
         Use esp_box_lite board configuration.
 
+config BOARD_LABPLUS_Z20
+    bool "labplus_z20"
+    help
+        Use labplus_z20 board configuration.
+
 config BOARD_LYRAT_MINI_V1_1
     bool "lyrat_mini_v1_1"
     help
@@ -82,6 +87,7 @@ config BOARD_NAME
     default "esp32_s3_korvo2l" if BOARD_ESP32_S3_KORVO2L
     default "esp_box_3" if BOARD_ESP_BOX_3
     default "esp_box_lite" if BOARD_ESP_BOX_LITE
+    default "labplus_z20" if BOARD_LABPLUS_Z20
     default "lyrat_mini_v1_1" if BOARD_LYRAT_MINI_V1_1
     default "m5stack_cores3" if BOARD_M5STACK_CORES3
     default "m5stack_tab5" if BOARD_M5STACK_TAB5

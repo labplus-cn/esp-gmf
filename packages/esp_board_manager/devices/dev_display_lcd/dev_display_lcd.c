@@ -195,7 +195,12 @@ void lcd_draw_logo(void *device_handle)
     assert(lcd_handles != NULL);
     dev_display_lcd_config_t *cfg = NULL;
     esp_board_device_get_config_by_handle(device_handle, (void **)&cfg);
+#if CONFIG_LABPLUS_Z20_BOARD
+    // The other boards' bundled logos are 320x172, not 320x240.
+    memset(lcd_handles->lcd_buf, 0, cfg->lcd_width * cfg->lcd_height * sizeof(uint16_t));
+#else
     memcpy(lcd_handles->lcd_buf, logo_en_320x172_lcd, cfg->lcd_width* cfg->lcd_height* sizeof(uint16_t));
+#endif
     xSemaphoreTake(lcd_handles->dma_finish_sem, portMAX_DELAY);
     esp_lcd_panel_draw_bitmap(lcd_handles->panel_handle, 0, 0, cfg->lcd_width, cfg->lcd_height, (uint16_t *)lcd_handles->lcd_buf);
 }
